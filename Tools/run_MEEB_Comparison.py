@@ -1,7 +1,7 @@
 """
 Script for running and comparing 2 distinct MEEB v2.0 simulations.
 
-IRBR 2 September 2026
+IRBR 22 October 2026
 """
 
 import numpy as np
@@ -25,7 +25,7 @@ startdate = '20181015'
 # Simulation Specifications
 sim_duration = 32
 cellsize = 2  # [m]
-name = '+0 vs +4C, 2018-2050, Km 13-28, RSLR=9.6, HWEI=+4.2%, UNPA Monoculture, New Calib, 24Apr26'
+name = '+0 vs +4C, 2018-2050, Km 13-28, RSLR=9.6, HWEI=+4.2%, UNPA Monoculture'
 name1 = '+0C UNPA'
 name2 = '+4C UNPA'
 shift_mean_atmospheric_temperature = [0, 4]  # [deg C]
@@ -111,16 +111,16 @@ def run_sim(name_x, H1_a_prop, atm_temp):
         saltation_length=2,
         saltation_length_rand_deviation=1,
         slabheight=0.02,
-        p_dep_sand=0.05,
-        p_dep_sand_VegMax=0.47,
-        p_ero_sand=0.08,
-        entrainment_veg_limit=0.4,
-        saltation_veg_limit=0.3,
-        repose_threshold=0.3,
-        shadowangle=9,
+        p_dep_sand=0.08,
+        p_dep_sand_VegMax=0.3,
+        p_ero_sand=0.12,
+        entrainment_veg_limit=0.47,
+        saltation_veg_limit=0.33,
+        repose_threshold=0.33,
+        shadowangle=10,
         repose_bare=20,
         repose_veg=30,
-        wind_rose=(0.80, 0.03, 0.13, 0.04),
+        wind_rose=(0.86, 0.03, 0.08, 0.03),
         groundwater_depth=0.4,
         # --- Storms --- #
         Rin=250,
@@ -186,16 +186,16 @@ else:  # Not parallel
         saltation_length=2,
         saltation_length_rand_deviation=1,
         slabheight=0.02,
-        p_dep_sand=0.05,
-        p_dep_sand_VegMax=0.47,
-        p_ero_sand=0.08,
-        entrainment_veg_limit=0.4,
-        saltation_veg_limit=0.3,
-        repose_threshold=0.3,
-        shadowangle=9,
+        p_dep_sand=0.08,
+        p_dep_sand_VegMax=0.3,
+        p_ero_sand=0.12,
+        entrainment_veg_limit=0.47,
+        saltation_veg_limit=0.33,
+        repose_threshold=0.33,
+        shadowangle=10,
         repose_bare=20,
         repose_veg=30,
-        wind_rose=(0.80, 0.03, 0.13, 0.04),
+        wind_rose=(0.86, 0.03, 0.08, 0.03),
         groundwater_depth=0.4,
         # --- Storms --- #
         Rin=250,
@@ -241,16 +241,16 @@ else:  # Not parallel
         saltation_length=2,
         saltation_length_rand_deviation=1,
         slabheight=0.02,
-        p_dep_sand=0.05,
-        p_dep_sand_VegMax=0.47,
-        p_ero_sand=0.08,
-        entrainment_veg_limit=0.4,
-        saltation_veg_limit=0.3,
-        repose_threshold=0.3,
-        shadowangle=9,
+        p_dep_sand=0.08,
+        p_dep_sand_VegMax=0.3,
+        p_ero_sand=0.12,
+        entrainment_veg_limit=0.47,
+        saltation_veg_limit=0.33,
+        repose_threshold=0.33,
+        shadowangle=10,
         repose_bare=20,
         repose_veg=30,
-        wind_rose=(0.80, 0.03, 0.13, 0.04),
+        wind_rose=(0.86, 0.03, 0.08, 0.03),
         groundwater_depth=0.4,
         # --- Storms --- #
         Rin=250,
@@ -688,7 +688,7 @@ if plot:
     ax2 = Fig.add_subplot(2, 2, 3)
     # plt.boxplot([dune_elev_end_1, dune_elev_end_2], labels=[name1, name2])
     # plt.ylabel('Dune Crest Elevation [m NAVD88]')
-    vplot = ax2.violinplot([dune_elev_end_1, dune_elev_end_2], showmedians=True)
+    vplot = ax2.violinplot([dune_elev_end_1, dune_elev_end_2], showmeans=True)
     for i, pc in enumerate(vplot['bodies']):
         pc.set_facecolor(['teal', 'red'][i])
     labels = [name1, name2]
@@ -754,11 +754,20 @@ if plot:
     DS_2 = dune_slope_end_2.copy()
     DS_2[not_gap_end_2 == 0] = np.nan
     DS_2 = [i for i in DS_2 if ~np.isnan(i)]
-    ax3.hist(DS_1, alpha=0.5, bins=32, density=True, color='teal', edgecolor='black', linewidth=0.5, range=(min(np.nanmin(DS_1), np.nanmin(DS_2)), max(np.nanmax(DS_1), np.nanmax(DS_2))))
-    ax3.hist(DS_2, alpha=0.5, bins=32, density=True, color='red', edgecolor='black', linewidth=0.5, range=(min(np.nanmin(DS_1), np.nanmin(DS_2)), max(np.nanmax(DS_1), np.nanmax(DS_2))))
-    plt.ylabel('Probability Density')
-    plt.xlabel('Dune Stoss Slope')
-    plt.legend(['End: ' + str(name1), 'End: ' + str(name2)])
+    # # Histogram
+    # ax3.hist(DS_1, alpha=0.5, bins=32, density=True, color='teal', edgecolor='black', linewidth=0.5, range=(min(np.nanmin(DS_1), np.nanmin(DS_2)), max(np.nanmax(DS_1), np.nanmax(DS_2))))
+    # ax3.hist(DS_2, alpha=0.5, bins=32, density=True, color='red', edgecolor='black', linewidth=0.5, range=(min(np.nanmin(DS_1), np.nanmin(DS_2)), max(np.nanmax(DS_1), np.nanmax(DS_2))))
+    # plt.ylabel('Probability Density')
+    # plt.xlabel('Dune Face Slope')
+    # plt.legend(['End: ' + str(name1), 'End: ' + str(name2)])
+    # Violins
+    vplot = ax3.violinplot([DS_1, DS_2], showmeans=True)
+    for i, pc in enumerate(vplot['bodies']):
+        pc.set_facecolor(['teal', 'red'][i])
+    labels = [name1, name2]
+    ax3.set_xticks(np.arange(1, len(labels) + 1), labels=labels)
+    ax3.set_xlim(0.25, len(labels) + 0.75)
+    plt.ylabel('Dune Face Slope')
 
     # -----------------
     # Overwash Flux
@@ -821,7 +830,7 @@ if plot:
                             H2_cover_end_1[(H1_cover_end_1 + H2_cover_end_1) > 0.01],
                             H1_cover_end_2[(H1_cover_end_2 + H2_cover_end_2) > 0.01],
                             H2_cover_end_2[(H1_cover_end_2 + H2_cover_end_2) > 0.01]],
-                           showmedians=True)
+                           showmeans=True)
     for i, pc in enumerate(vplot['bodies']):
         pc.set_facecolor(['indigo', 'goldenrod', 'indigo', 'goldenrod'][i])
     labels = ['G1 ' + str(name1), 'G2 ' + str(name1), 'G1 ' + str(name2), 'G2 ' + str(name2)]
@@ -829,6 +838,7 @@ if plot:
     ax2.set_xlim(0.25, len(labels) + 0.75)
     plt.ylabel('Average Fractional Cover')
 
+    # -----------------
     # Species Abundance Over Time
     H1_avg_cover_TS_1 = []
     H2_avg_cover_TS_1 = []
