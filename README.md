@@ -9,7 +9,7 @@ expansion, growth, mortality, and geomorphic influence.
 Journal Article: *Reeves, I.R.B., Zinnert, J.C., Carr, J.A., Zeigler, S.L., Charbonneau, B.R., Thorne, K.M., and others, (in prep), Climate-induced transformation of U.S. coastal barrier vegetation assemblages and 
 potential ecogeomorphic consequences: Earth's Future, https://doi.org/xxxxxxxx.*
 
-Software Package: Reeves, I.R.B., 2026, Mesoscale Explicit Ecogeomorphic Barrier Model (MEEB) v2.0: U.S. Geological Survey software release, https://doi.org/10.5066/P13N6RHA.
+Software Package: Reeves, I.R.B., 2024, Mesoscale Explicit Ecogeomorphic Barrier Model (MEEB) v2.0: U.S. Geological Survey software release, https://doi.org/10.5066/P13N6RHA.
 
 ## About
 The Mesoscale Explicit Ecogeomorphic Barrier model (*MEEB*) resolves cross-shore and alongshore changes in topography and ecology 
@@ -26,8 +26,8 @@ Related Journal Articles:
 MEEB v1.0: *Reeves, I.R.B., Ashton, A.D., Lentz, E.L., Sherwood, C.R., Passeri, D.L., and Zeigler., S.L., 2025, Projecting management-relevant change of undeveloped coastal barriers with the Mesoscale Explicit 
 Ecogeomorphic Barrier model (MEEB) v1.0: Geoscientific Model Development, v. 18, n. 23, https://doi.org/10.5194/gmd-18-9319-2025.*
 
-MEEB v1.1: *Reeves, I.R.B., Lentz, E.E., Sherwood, C.R., Ashton, A.D., Zeigler, S.L., and Passeri, D.L., (in review), Exploring future ecogeomorphic state transitions of an undeveloped barrier island: 
-Multidecadal model projections for North Core Banks, NC, USA: Journal of Geophysical Research: Earth Surface, https://doi.org/xxxxxxxx.*
+MEEB v1.1: *Reeves, I.R.B., Lentz, E.E., Sherwood, C.R., Ashton, A.D., Zeigler, S.L., and Passeri, D.L., (2026), Exploring future ecogeomorphic state transitions of an undeveloped barrier island: 
+Multidecadal model projections for North Core Banks, NC, USA: Journal of Geophysical Research: Earth Surface, v.131(10), e2025JF009086, https://doi.org/10.1029/2025JF009086.*
 
 ## Requirements
 *MEEB* requires Python 3 and the libraries listed in the project's `requirements.txt` file.
