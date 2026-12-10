@@ -6,7 +6,7 @@ Mesoscale Explicit Ecogeomorphic Barrier model
 
 IRB Reeves
 
-Last update: 2 September 2026
+Last update: 22 October 2026
 
 __________________________________________________________________________________________________________________________________"""
 
@@ -51,6 +51,7 @@ class MEEB:
             simulation_start_date='20181007',  # [date] Date from which to start hindcast; must be string in format 'yyyymmdd'
             hindcast_timeseries_start_date='19790101',  # [date] Start date of hindcast timeseries input data; format 'yyyymmdd'
             seeded_random_numbers=True,  # [bool] Determines whether to use seeded random number generator for reproducibility
+            random_seed=14,
             save_data=False,
 
             # AEOLIAN
@@ -141,8 +142,8 @@ class MEEB:
             effective_veg_sigma=1,  # Standard deviation for Gaussian filter of vegetation cover
 
             # Transition Probabilities
-            H1_estab_Pmax_tempC=0.4,  # Herbaceous establishment at optimal temperature, species 1
-            H2_estab_Pmax_tempC=0.4,  # Herbaceous establishment at optimal temperature, species 2
+            H1_estab_Pmax_tempC=0.38,  # Herbaceous establishment at optimal temperature, species 1
+            H2_estab_Pmax_tempC=0.38,  # Herbaceous establishment at optimal temperature, species 2
             W_estab_Pmax_tempC=0.35,  # Woody establishment at optimal temperature
             W_estab_Pmin_herbaceous_facil=0.8,  # Woody establishment at least optimal (i.e., zero) herbaceous cover relative to optimal (i.e., 1)
             H1_j_mort_Pmax_tempC=0.8,  # Herbaceous juvenile mortality at optimal temperature, species 1
@@ -150,17 +151,17 @@ class MEEB:
             W_j_mort_Pmax_tempC=0.5,  # Woody juvenile mortality at optimal temperature
             H1_growth_Pmax_tempC=0.95,  # Herbaceous juvenile to adult at optimal temperature, species 1
             H1_growth_Pmax_elev=0.8,  # Herbaceous bare to juvenile and juvenile to adult probabilities at optimal elevation, species 1
-            H1_growth_Pmin_stim=0.95,  # Herbaceous juvenile to adult with no deposition stimulation, species 1
+            H1_growth_Pmin_stim=0.93,  # Herbaceous juvenile to adult with no deposition stimulation, species 1
             H2_growth_Pmax_tempC=0.95,  # Herbaceous juvenile to adult at optimal temperature, species 2
             H2_growth_Pmax_elev=0.8,  # Herbaceous bare to juvenile and juvenile to adult probabilities at optimal elevation, species 2
-            H2_growth_Pmin_stim=0.95,  # Herbaceous juvenile to adult with no deposition stimulation, species 2
+            H2_growth_Pmin_stim=0.93,  # Herbaceous juvenile to adult with no deposition stimulation, species 2
             W_growth_Pmax_tempC=0.7,  # Woody juvenile to adult at optimal temperature
             W_growth_Pmax_elev=0.6,  # Woody bare to juvenile and juvenile to adult probabilities at optimal elevation
             W_growth_Pmin_stim=0.9,  # Woody juvenile to adult with no deposition stimulation (lower value = larger effect of stimulation)
-            H1_a_senesce_Pmin_tempC=0.02,  # Herbaceous adult senescence to dead at optimal temperature for survival, species 1
-            H1_a_senesce_Pmax_tempC=0.16,  # Herbaceous adult senescence to dead at least optimal temperatures for survival, species 1
-            H2_a_senesce_Pmin_tempC=0.02,  # Herbaceous adult senescence to dead at optimal temperature for survival, species 2
-            H2_a_senesce_Pmax_tempC=0.16,  # Herbaceous adult senescence to dead at least optimal temperatures for survival, species 2
+            H1_a_senesce_Pmin_tempC=0.03,  # Herbaceous adult senescence to dead at optimal temperature for survival, species 1
+            H1_a_senesce_Pmax_tempC=0.17,  # Herbaceous adult senescence to dead at least optimal temperatures for survival, species 1
+            H2_a_senesce_Pmin_tempC=0.03,  # Herbaceous adult senescence to dead at optimal temperature for survival, species 2
+            H2_a_senesce_Pmax_tempC=0.17,  # Herbaceous adult senescence to dead at least optimal temperatures for survival, species 2
             W_a_senesce_Pmin_tempC=0.004,  # Woody adult senescence at optimal temperature for survival
             W_a_senesce_Pmax_tempC=0.006,  # Woody adult senescence at least optimal temperatures for survival
             W_d_loss_Pmin=0.1,  # Woody dead loss (breakdown) minimum
@@ -453,9 +454,9 @@ class MEEB:
 
         # SEEDED RANDOM NUMBER GENERATOR
         if seeded_random_numbers:
-            self._RNG = np.random.Generator(np.random.SFC64(seed=13))  # Seeded random numbers for reproducibility (e.g., model development/testing)
-            self._RNG_storm = np.random.Generator(np.random.SFC64(seed=14))  # Separate seeded RNG for storms so that the storm sequence can always stay the same despite any parameterization changes
-            self._RNG_temperature = np.random.Generator(np.random.SFC64(seed=15))  # Separate seeded RNG for extreme temperatures so that the temp sequence can always stay the same despite any parameterization changes
+            self._RNG = np.random.Generator(np.random.SFC64(seed=random_seed))  # Seeded random numbers for reproducibility (e.g., model development/testing)
+            self._RNG_storm = np.random.Generator(np.random.SFC64(seed=random_seed))  # Separate seeded RNG for storms so that the storm sequence can always stay the same despite any parameterization changes
+            self._RNG_temperature = np.random.Generator(np.random.SFC64(seed=random_seed))  # Separate seeded RNG for extreme temperatures so that the temp sequence can always stay the same despite any parameterization changes
         else:
             self._RNG = np.random.Generator(np.random.SFC64())  # Non-seeded random numbers (e.g., model simulations)
             self._RNG_storm = np.random.Generator(np.random.SFC64())
@@ -532,6 +533,18 @@ class MEEB:
             raise ValueError("Simulation length is greater than hindcast timeSeries length.")
 
         # VEGETATION
+
+        # Temperatures: Hatteras, NC
+        self._temperatureC_average_daily_max = [13.48, 12.18, 13.86, 15.14, 16.01, 17.09, 19.95, 21.50, 23.19, 25.12, 27.50, 29.18, 30.24, 30.30,
+                                                30.12, 30.50, 29.89, 28.34, 26.62, 23.77, 22.34, 19.99, 17.06, 15.63, 15.32]  # [C] Average observed daily maximum high for 1/25-yr increments, Hatteras, 2015-2025
+        self._temperatureC_stdev_daily_max = [5.97, 4.89, 5.11, 5.84, 4.77, 4.44, 3.64, 3.15, 3.32, 3.05, 2.37, 1.99, 1.84, 1.64, 1.62, 1.72,
+                                              1.79, 2.28, 2.97, 3.50, 3.19, 4.07, 4.04, 4.68, 5.60]  # Standard deviation of observed daily maximum high for 1/25-yr increments, Hatteras, 2015-2025
+        self._temperatureC_average_daily_min = [5.78, 4.07, 5.93, 6.91, 7.71, 9.77, 12.08, 13.90, 15.62, 18.22, 20.71, 22.36, 23.63, 24.43, 24.15,
+                                                24.06, 23.36, 22.15, 20.45, 16.87, 15.11, 12.77, 9.00, 8.10, 8.27]  # [C] Average observed daily minimum low for 1/25-yr increments, Hatteras, 2015-2025
+        self._temperatureC_stdev_daily_min = [5.88, 4.13, 5.27, 5.86, 5.22, 4.41, 4.49, 3.84, 3.96, 3.26, 2.98, 2.51, 1.86, 1.95, 2.25, 2.15,
+                                              2.04, 2.66, 2.90, 4.20, 3.38, 4.52, 4.27, 4.72, 5.64]  # Standard deviation of observed daily minimum low for 1/25-yr increments, Hatteras, 2015-2025
+
+        # # Temperatures: Ocracoke, NC
         # self._temperatureC_average_daily_max = [12.2, 11.2, 11.7, 12.4, 14.5, 16.1, 18.6, 20.7, 22.4, 24.6, 26.6, 28.1, 29.3, 30.0, 30.1,
         #                                         29.8, 29.4, 27.8, 26.0, 23.8, 21.1, 18.7, 16.9, 14.6, 13.1]  # [C] Average observed daily maximum high for 1/25-yr increments, Ocrocoke, 1957-1976 and 1998-2025
         # self._temperatureC_stdev_daily_max = [5.7, 5.4, 4.7, 4.9, 4.8, 4.3, 3.7, 3.4, 3.1, 3.0, 2.7, 2.3, 1.8, 1.7, 1.9, 1.9, 2.1, 2.4,
@@ -539,15 +552,17 @@ class MEEB:
         # self._temperatureC_average_daily_min = [4.2, 3.0, 3.6, 4.0, 6.2, 8.0, 10.3, 12.7, 14.7, 16.8, 19.3, 21.2, 22.7, 23.2, 23.5, 23.1,
         #                                         22.6, 21.1, 19.3, 16.8, 13.9, 11.0, 8.9, 6.7, 5.0]  # [C] Average observed daily minimum low for 1/25-yr increments, Ocrocoke, 1957-1976 and 1998-2025
         # self._temperatureC_stdev_daily_min = [5.2, 4.9, 4.4, 4.5, 4.6, 4.2, 4.2, 3.8, 3.5, 3.1, 3.0, 2.5, 2.4, 2.2, 2.0, 2.2, 2.3, 2.7,
-        #                                       3.0, 3.5, 4.1, 4.3, 4.1, 4.9, 4.7]  # [C] Standard deviation of observed daily maximum high for 1/25-yr increments, Ocrocoke, 1957-1976 and 1998-2025
-        self._temperatureC_average_daily_max = [13.2, 11.2, 12.4, 12.6, 16.0, 17.6, 19.4, 21.2, 22.9, 23.8, 26.4, 28.2, 29.7, 30.4, 30.0,
-                                                30.0, 29.5, 28.1, 25.9, 23.1, 22.0, 19.9, 16.3, 15.0, 14.3]  # [C] Average observed daily maximum high for 1/25-yr increments, Ocrocoke, 2015-2025
-        self._temperatureC_stdev_daily_max = [5.62, 5.08, 4.65, 5.83, 4.66, 3.92, 3.99, 3.11, 2.99, 2.93, 2.35, 2.17, 1.43, 1.22, 1.64, 1.47,
-                                              1.79, 2.08, 2.58, 3.23, 3.17, 4.03, 4.11, 4.61, 5.42]  # [C] Standard deviation of observed daily maximum high for 1/25-yr increments, Ocrocoke, 2015-2025
-        self._temperatureC_average_daily_min = [6.1, 4.2, 5.6, 5.0, 8.3, 10.6, 12.2, 14.0, 15.8, 17.5, 20.3, 22.0, 23.8, 24.8, 24.3, 24.3,
-                                                23.5, 22.5, 20.4, 17.5, 16.0, 13.6, 9.6, 8.3, 7.7]  # [C] Average observed daily minimum low for 1/25-yr increments, Ocrocoke, 2015-2025
-        self._temperatureC_stdev_daily_min = [5.11, 3.84, 4.12, 5.60, 4.44, 3.75, 4.37, 3.10, 3.41, 2.90, 2.59, 2.18, 1.64, 1.41, 1.87, 1.65,
-                                              1.92, 2.21, 2.61, 3.10, 3.00, 4.19, 3.22, 4.00, 4.62]  # [C] Standard deviation of observed daily maximum high for 1/25-yr increments, Ocrocoke, 2015-2025
+        #                                       3.0, 3.5, 4.1, 4.3, 4.1, 4.9, 4.7]  # [C] Standard deviation of observed daily minimum low for 1/25-yr increments, Ocrocoke, 1957-1976 and 1998-2025
+
+        # # Temperatures: Ocracoke, NC
+        # self._temperatureC_average_daily_max = [13.2, 11.2, 12.4, 12.6, 16.0, 17.6, 19.4, 21.2, 22.9, 23.8, 26.4, 28.2, 29.7, 30.4, 30.0,
+        #                                         30.0, 29.5, 28.1, 25.9, 23.1, 22.0, 19.9, 16.3, 15.0, 14.3]  # [C] Average observed daily maximum high for 1/25-yr increments, Ocrocoke, 2015-2025
+        # self._temperatureC_stdev_daily_max = [5.62, 5.08, 4.65, 5.83, 4.66, 3.92, 3.99, 3.11, 2.99, 2.93, 2.35, 2.17, 1.43, 1.22, 1.64, 1.47,
+        #                                       1.79, 2.08, 2.58, 3.23, 3.17, 4.03, 4.11, 4.61, 5.42]  # [C] Standard deviation of observed daily maximum high for 1/25-yr increments, Ocrocoke, 2015-2025
+        # self._temperatureC_average_daily_min = [6.1, 4.2, 5.6, 5.0, 8.3, 10.6, 12.2, 14.0, 15.8, 17.5, 20.3, 22.0, 23.8, 24.8, 24.3, 24.3,
+        #                                         23.5, 22.5, 20.4, 17.5, 16.0, 13.6, 9.6, 8.3, 7.7]  # [C] Average observed daily minimum low for 1/25-yr increments, Ocrocoke, 2015-2025
+        # self._temperatureC_stdev_daily_min = [5.11, 3.84, 4.12, 5.60, 4.44, 3.75, 4.37, 3.10, 3.41, 2.90, 2.59, 2.18, 1.64, 1.41, 1.87, 1.65,
+        #                                       1.92, 2.21, 2.61, 3.10, 3.00, 4.19, 3.22, 4.00, 4.62]  # [C] Standard deviation of observed daily minimum low for 1/25-yr increments, Ocrocoke, 2015-2025
 
         if type(self._shift_mean_atmospheric_temperature) == int or type(self._shift_mean_atmospheric_temperature) == float:
             self._shift_mean_atmospheric_temperature = np.ones([25]) * self._shift_mean_atmospheric_temperature
