@@ -59,17 +59,17 @@ class MEEB:
             saltation_length=2,  # [cells] Hop length for saltating slabs of sand (5 m, Teixeira et al. 2023); note units of cells (e.g., if cellsize = 2 m and saltation_length = 5 cells, slabs will hop 10 m)
             saltation_length_rand_deviation=1,  # [cells] Deviation around saltation_length for random uniform distribution of saltation lengths. Must be at lest 1 cell smaller than saltation_length.
             groundwater_depth=0.4,  # Proportion of the smoothed topography used to set groundwater profile
-            wind_rose=(0.80, 0.03, 0.13, 0.04),  # Proportion of wind TOWARDS (right, down, left, up)
-            p_dep_sand=0.05,  # [0-1] Probability of deposition in sandy cells with 0% vegetation cover
-            p_dep_sand_VegMax=0.47,  # [0-1] Probability of deposition in sandy cells with 100% vegetation cover; must be greater than or equal to p_dep_sand/p_dep_basesaltation_length_rand_deviation
+            wind_rose=(0.86, 0.03, 0.08, 0.03),  # Proportion of wind TOWARDS (right, down, left, up)
+            p_dep_sand=0.08,  # [0-1] Probability of deposition in sandy cells with 0% vegetation cover
+            p_dep_sand_VegMax=0.3,  # [0-1] Probability of deposition in sandy cells with 100% vegetation cover; must be greater than or equal to p_dep_sand/p_dep_basesaltation_length_rand_deviation
             p_dep_base=0.1,  # [0-1] Probability of deposition of base cells
-            p_ero_sand=0.08,  # [0-1] Probability of erosion of bare/sandy cells
-            entrainment_veg_limit=0.4,  # [0-1] Percent of vegetation cover beyond which aeolian sediment entrainment is no longer possible
-            saltation_veg_limit=0.3,  # Threshold vegetation effectiveness needed for a cell along a slab saltation path to be considered vegetated
-            shadowangle=9,  # [deg]
+            p_ero_sand=0.12,  # [0-1] Probability of erosion of bare/sandy cells
+            entrainment_veg_limit=0.47,  # [0-1] Percent of vegetation cover beyond which aeolian sediment entrainment is no longer possible
+            saltation_veg_limit=0.33,  # Threshold vegetation effectiveness needed for a cell along a slab saltation path to be considered vegetated
+            shadowangle=10,  # [deg]
             repose_bare=20,  # [deg] Angle of repose for unvegetated cells
             repose_veg=30,  # [deg] Angle of repose for vegetation cells
-            repose_threshold=0.3,  # [0-1] Vegetation threshold for applying repose_veg
+            repose_threshold=0.33,  # [0-1] Vegetation threshold for applying repose_veg
             eq_backbarrier_depth=1.5,  # [m] Equilibrium depth of back-barrier bay/lagoon
 
             # SHOREFACE & SHORELINE
